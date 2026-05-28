@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI TrustLens</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">AI TrustLens</div>
+        <div>
+            <a href="{{ url_for('index') }}">Analyze</a>
+            <a href="{{ url_for('history') }}">History</a>
+        </div>
+    </nav>
+    <main class="container">
+        {% block body %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

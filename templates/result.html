@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Result</title>
+
+    <style>
+
+        body {
+            background: #0b1120;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        .card {
+            background: #111827;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            margin: auto;
+        }
+
+        h1 {
+            color: #60a5fa;
+        }
+
+        .score {
+            font-size: 40px;
+            margin-top: 20px;
+        }
+
+        .high {
+            color: #ef4444;
+        }
+
+        .medium {
+            color: #f59e0b;
+        }
+
+        .low {
+            color: #10b981;
+        }
+
+        .section {
+            margin-top: 25px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            background: #2563eb;
+            padding: 12px 24px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>AI TrustLens Analysis Result</h1>
+
+        <div class="section">
+            <strong>Submitted Text:</strong>
+            <p>{{ analysis['submitted_text'] }}</p>
+        </div>
+
+        <div class="section">
+            <strong>Trust Score:</strong>
+
+            {% if analysis['risk_level'] == 'HIGH RISK' %}
+                <div class="score high">{{ analysis['trust_score'] }}/100</div>
+
+            {% elif analysis['risk_level'] == 'MEDIUM RISK' %}
+                <div class="score medium">{{ analysis['trust_score'] }}/100</div>
+
+            {% else %}
+                <div class="score low">{{ analysis['trust_score'] }}/100</div>
+
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <strong>Risk Level:</strong>
+            <p>{{ analysis['risk_level'] }}</p>
+        </div>
+
+        <div class="section">
+            <strong>Detected Categories:</strong>
+            <p>{{ analysis['categories'] }}</p>
+        </div>
+
+        <div class="section">
+            <strong>Feedback:</strong>
+            <p>{{ analysis['feedback'] }}</p>
+        </div>
+
+        <a href="/" class="back-btn">
+            Analyze Another Text
+        </a>
+
+    </div>
+
+</body>
+</html>

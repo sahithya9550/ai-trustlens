@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis History</title>
+
+    <style>
+
+        body {
+            background: #0b1120;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #60a5fa;
+        }
+
+        .card {
+            background: #111827;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+        }
+
+        .score {
+            font-size: 24px;
+            margin-top: 10px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #2563eb;
+            padding: 12px 24px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>AI TrustLens History</h1>
+
+    {% for analysis in analyses %}
+
+        <div class="card">
+
+            <p><strong>Text:</strong></p>
+            <p>{{ analysis['submitted_text'][:250] }}...</p>
+
+            <div class="score">
+                <strong>Score:</strong> {{ analysis['trust_score'] }}/100
+            </div>
+
+            <p><strong>Risk:</strong> {{ analysis['risk_level'] }}</p>
+
+            <p><strong>Categories:</strong></p>
+            <p>{{ analysis['categories'] }}</p>
+
+        </div>
+
+    {% endfor %}
+
+    <a href="/" class="back-btn">
+        Back to Home
+    </a>
+
+</body>
+</html>
