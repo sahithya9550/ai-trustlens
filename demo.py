@@ -30,6 +30,26 @@ def index():
     )
 
 
+@app.route("/compare", methods=["GET", "POST"])
+def compare():
+    original = request.form.get("original", SAMPLE).strip()
+    revision = request.form.get(
+        "revision", "The example describes a battery prototype. Its performance still needs an independent test."
+    ).strip()
+    values = {"original": original[:10000], "revision": revision[:10000]}
+    if request.method == "GET":
+        return render_template("compare.html", **values)
+    if any(not 1 <= len(answer) <= 10000 for answer in (original, revision)):
+        return render_template(
+            "compare.html", **values, error="Enter 1 to 10,000 characters in each answer."
+        ), 400
+    before, after = analyze_text(original), analyze_text(revision)
+    return render_template(
+        "compare.html", **values, before=before, after=after,
+        delta=after["trust_score"] - before["trust_score"],
+    )
+
+
 @app.after_request
 def prevent_caching(response):
     response.headers["Cache-Control"] = "no-store"

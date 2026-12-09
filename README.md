@@ -9,7 +9,7 @@
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite)
 ![CS50](https://img.shields.io/badge/CS50-Final%20Project-9E1B32)
 
-[Try the live demo](https://sahithya-ai-trustlens.onrender.com/) · [Watch the walkthrough](https://youtu.be/eOTeCrfUjiM) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Project structure](#project-structure)
+[Try the live demo](https://sahithya-ai-trustlens.onrender.com/) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Project structure](#project-structure)
 
 </div>
 
@@ -26,6 +26,8 @@ AI TrustLens is a Flask web app that reviews AI-generated text. Paste an answer 
 | **Revisit past results** | Browse analyses saved to the local SQLite database. |
 
 ## Try the workflow
+
+Open [Answer Diff](https://sahithya-ai-trustlens.onrender.com/compare) to compare the original and revised answers in two panels. The score change reflects text-based signals. Submissions are processed without storing the answers.
 
 1. Open the live demo and use the prefilled sample answer.
 2. Select **Analyze answer** to see a risk score and the signals that contributed to it.

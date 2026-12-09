@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Answer Diff | AI TrustLens</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='demo.css') }}">
+</head>
+<body>
+  <header class="topbar shell"><a class="brand" href="{{ url_for('index') }}">AI TrustLens</a></header>
+  <main class="shell">
+    <div class="intro"><h1>Answer Diff</h1><p>Compare the risk signals in two versions of an answer. A lower score means fewer text-based flags. Check the claims against their sources.</p></div>
+    <form method="post">
+      <div class="workspace">
+        <div class="panel"><label for="original">Original answer</label><textarea id="original" name="original" maxlength="10000" required>{{ original }}</textarea></div>
+        <div class="panel"><label for="revision">Revised answer</label><textarea id="revision" name="revision" maxlength="10000" required>{{ revision }}</textarea></div>
+      </div>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <button type="submit">Compare answers</button>
+    </form>
+    {% if before %}
+    <section aria-labelledby="change-title">
+      <h2 id="change-title">Risk score change {{ "%+d"|format(delta) }} points</h2>
+      <div class="workspace">
+      {% for label, result in [('Original', before), ('Revision', after)] %}
+        <article class="panel"><h3>{{ label }} · {{ result.trust_score }}/100 · {{ result.risk_level }}</h3><p>{{ result.categories }}</p><p>{{ result.feedback }}</p></article>
+      {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
