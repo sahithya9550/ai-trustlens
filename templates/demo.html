@@ -1,52 +1,57 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI TrustLens | Interactive Demo</title>
-<style>
-  :root { color-scheme: light; font: 16px/1.6 system-ui, sans-serif; background: #f0f3f7; color: #172338; }
-  body { margin: 0; }
-  main { max-width: 45rem; margin: 5vh auto; padding: 1.5rem; }
-  header { border-bottom: 1px solid #bdcadb; margin-bottom: 1.5rem; padding-bottom: 1rem; }
-  h1 { font-size: clamp(2.4rem, 8vw, 4.5rem); letter-spacing: -.06em; line-height: 1; margin: .4rem 0; }
-  header p { font-size: 1.15rem; }
-  form, section { background: white; padding: 1.25rem; border: 1px solid #bdcadb; border-radius: .75rem; margin-bottom: 1rem; }
-  label { display: block; font-weight: 700; }
-  textarea { width: 100%; box-sizing: border-box; margin: .5rem 0; min-height: 10rem; border: 1px solid #8b9bb2; border-radius: .4rem; padding: .8rem; font: inherit; resize: vertical; }
-  button { padding: .65rem 1rem; border: 0; border-radius: .4rem; background: #163d85; color: white; cursor: pointer; font: inherit; }
-  a { color: #163d85; }
-  button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #a5570a; outline-offset: 3px; }
-  .help { color: #43516b; font-size: .9rem; }
-  .error { color: #962423; }
-  .score { font-size: 1.4rem; font-weight: 700; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI TrustLens | Answer Review</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='demo.css') }}">
 </head>
 <body>
-<main>
-  <header>
-    <h1>AI TrustLens</h1>
-    <p>Check an AI answer for confident wording, unsupported claims, and risk signals.</p>
-    <a href="https://github.com/sahithya9550/ai-trustlens">Source code</a> ·
-    <a href="https://youtu.be/eOTeCrfUjiM">Project walkthrough</a>
+  <header class="topbar shell">
+    <a class="brand" href="/" aria-label="AI TrustLens home">
+      <span class="brand-icon" aria-hidden="true"></span><span>AI TrustLens</span>
+    </a>
+    <nav aria-label="Project links">
+      <a href="https://github.com/sahithya9550/ai-trustlens">Source code</a>
+      <a href="https://youtu.be/eOTeCrfUjiM">Walkthrough</a>
+    </nav>
   </header>
-  <form method="post">
-    <label for="answer">Answer to review</label>
-    <p id="help" class="help">Try the sample or paste your own text. The demo processes submissions without saving them.</p>
-    <textarea id="answer" name="answer" aria-describedby="help" maxlength="10000" required>{{ answer }}</textarea>
-    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
-    <button type="submit">Analyze answer</button>
-    {% if answer != sample %}<a href="/">Reset to sample</a>{% endif %}
-  </form>
-  {% if result %}
-  <section aria-labelledby="result-heading">
-    <h2 id="result-heading">Analysis</h2>
-    <p class="score">{{ result.risk_level }} · {{ result.trust_score }}/100</p>
-    <p>{{ result.feedback }}</p>
-    <p><strong>Signals detected</strong><br>{{ result.categories }}</p>
-    <p class="help">A higher score indicates more risk signals. Verify factual claims against their original sources.</p>
-  </section>
-  {% endif %}
-</main>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Review the answer<br>before you rely on it.</h1>
+      <p>Check AI-generated text for unsupported claims, overconfident language, and risk signals.</p>
+    </div>
+
+    <div class="workspace">
+      <form class="panel" method="post">
+        <label for="answer">Answer to review</label>
+        <p id="help">Try the example or paste your own text. The demo processes submissions without saving them.</p>
+        <textarea id="answer" name="answer" aria-describedby="help" maxlength="10000" required>{{ answer }}</textarea>
+        {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+        <div class="actions">
+          <button type="submit">Analyze answer <span aria-hidden="true">→</span></button>
+          {% if answer != sample %}<a href="/">Reset to sample</a>{% endif %}
+        </div>
+      </form>
+
+      <section class="panel output" aria-labelledby="result-heading">
+        <h2 id="result-heading">Analysis</h2>
+        {% if result %}
+          <p class="reading"><span>{{ result.trust_score }}<small>/100</small></span><strong>{{ result.risk_level }}</strong></p>
+          <progress value="{{ result.trust_score }}" max="100" aria-label="Risk score"></progress>
+          <p>{{ result.feedback }}</p>
+          <h3>Signals detected</h3>
+          <p>{{ result.categories }}</p>
+          <p class="note">A higher score indicates more risk signals. Verify claims against their original sources.</p>
+        {% else %}
+          <div class="waiting">
+            <span class="lens" aria-hidden="true"></span>
+            <p>Run the analyzer to see which signals were flagged and what to verify.</p>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </main>
 </body>
 </html>
