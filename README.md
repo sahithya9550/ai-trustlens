@@ -13,6 +13,8 @@
 
 </div>
 
+![AI TrustLens showing a risk score and the signals triggered by a sample answer](docs/demo.webp)
+
 ## Overview
 
 AI TrustLens is a Flask web app that reviews AI-generated text. Paste an answer to see a numerical risk score, risk level, and feedback on where the answer may need stronger evidence or further verification. I built it for my CS50 final project. The hosted demo runs the same analyzer without saving submissions or exposing analysis history.
@@ -22,6 +24,12 @@ AI TrustLens is a Flask web app that reviews AI-generated text. Paste an answer 
 | **Review an answer** | Check for uncertainty, strong claims, missing citations, and language associated with sensitive topics. |
 | **Read the feedback** | See which signals were flagged and where independent verification may help. |
 | **Revisit past results** | Browse analyses saved to the local SQLite database. |
+
+## Try the workflow
+
+1. Open the live demo and use the prefilled sample answer.
+2. Select **Analyze answer** to see a risk score and the signals that contributed to it.
+3. Try a second answer with clearer sourcing and compare the feedback.
 
 ## Quick start
 
