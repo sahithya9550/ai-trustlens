@@ -52,6 +52,8 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000). Paste an answer into the an
 > [!IMPORTANT]
 > Run `init-db` only when setting up a fresh database. It deletes previous analysis history.
 
+![Answer Diff comparing the risk signals of two sample answers](docs/answer-diff.webp)
+
 ## How it works
 
 ```mermaid
