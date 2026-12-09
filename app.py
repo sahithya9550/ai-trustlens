@@ -42,6 +42,10 @@ def init_db():
 def analyze_text(text):
     text_lower = text.lower()
     words = text.split()
+
+    def contains(term):
+        pattern = r"(?<!\w)" + r"\s+".join(re.escape(part) for part in term.split()) + r"(?!\w)"
+        return re.search(pattern, text_lower) is not None
     risk_score = 0
     flags = []
 
@@ -54,7 +58,8 @@ def analyze_text(text):
         "Legal / Immigration": [
             "legal", "law", "visa", "immigration", "court",
             "compliance", "regulation", "contract", "lawsuit",
-            "h1b", "f1", "opt", "cpt", "green card"
+            "h1b", "h-1b", "f-1 visa", "stem opt", "optional practical training",
+            "curricular practical training", "green card"
         ],
         "Finance / Investment": [
             "stock", "crypto", "investment", "loan", "profit",
@@ -68,7 +73,7 @@ def analyze_text(text):
         ],
         "Science / Research": [
             "nasa", "scientists", "researchers", "study",
-            "experiment", "who", "fda", "clinical trial",
+            "experiment", "world health organization", "fda", "clinical trial",
             "research", "data shows"
         ]
     }
@@ -107,27 +112,27 @@ def analyze_text(text):
     ]
 
     for domain, terms in high_risk_domains.items():
-        matched = [term for term in terms if term in text_lower]
+        matched = [term for term in terms if contains(term)]
         if matched:
             risk_score += min(15 + len(matched) * 5, 30)
             flags.append(f"{domain} topic detected: {', '.join(matched[:4])}")
 
-    matched_confidence = [word for word in overconfidence_words if word in text_lower]
+    matched_confidence = [word for word in overconfidence_words if contains(word)]
     if matched_confidence:
         risk_score += min(20 + len(matched_confidence) * 5, 35)
         flags.append(f"Overconfident wording: {', '.join(matched_confidence[:4])}")
 
-    matched_hallucination = [phrase for phrase in hallucination_patterns if phrase in text_lower]
+    matched_hallucination = [phrase for phrase in hallucination_patterns if contains(phrase)]
     if matched_hallucination:
         risk_score += min(30 + len(matched_hallucination) * 8, 45)
-        flags.append(f"Possible hallucination pattern: {', '.join(matched_hallucination[:3])}")
+        flags.append(f"Claim phrasing to verify: {', '.join(matched_hallucination[:3])}")
 
-    has_evidence = any(word in text_lower for word in evidence_words)
+    has_evidence = any(contains(word) for word in evidence_words)
     if not has_evidence and len(words) > 20:
         risk_score += 20
         flags.append("Missing evidence or source references")
 
-    if re.search(r"\b\d{2,3}%\b", text_lower):
+    if re.search(r"(?<![\w.])\d+(?:\.\d+)?\s*%(?!\w)", text_lower):
         risk_score += 15
         flags.append("Specific percentage/statistical claim detected")
 
@@ -135,7 +140,7 @@ def analyze_text(text):
         risk_score += 10
         flags.append("Precise numeric claim detected")
 
-    matched_directives = [word for word in directive_words if word in text_lower]
+    matched_directives = [word for word in directive_words if contains(word)]
     if matched_directives:
         risk_score += 15
         flags.append(f"Directive advice detected: {', '.join(matched_directives[:3])}")
@@ -152,7 +157,7 @@ def analyze_text(text):
 
     if risk_score >= 70:
         risk_level = "HIGH RISK"
-        feedback = "This text contains strong misinformation, hallucination, or sensitive-topic risk indicators. Verify it with reliable sources before trusting it."
+        feedback = "This text triggered several wording-based or sensitive-topic signals. Verify it with reliable sources before trusting it."
     elif risk_score >= 40:
         risk_level = "MEDIUM RISK"
         feedback = "This text contains moderate warning signs. Review the claims carefully before using it."
