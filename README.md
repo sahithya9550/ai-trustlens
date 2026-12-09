@@ -9,13 +9,13 @@
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite)
 ![CS50](https://img.shields.io/badge/CS50-Final%20Project-9E1B32)
 
-[Watch the demo](https://youtu.be/eOTeCrfUjiM) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Project structure](#project-structure)
+[Try the live demo](https://sahithya-ai-trustlens.onrender.com/) · [Watch the walkthrough](https://youtu.be/eOTeCrfUjiM) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Project structure](#project-structure)
 
 </div>
 
 ## Overview
 
-AI TrustLens is a Flask web app that reviews AI-generated text. Paste an answer to see a trust score, risk level, and feedback on where the answer may need stronger evidence or further verification. I built it for my CS50 final project.
+AI TrustLens is a Flask web app that reviews AI-generated text. Paste an answer to see a numerical risk score, risk level, and feedback on where the answer may need stronger evidence or further verification. I built it for my CS50 final project. The hosted demo runs the same analyzer without saving submissions or exposing analysis history.
 
 | Feature | What you can do |
 | --- | --- |
@@ -52,7 +52,7 @@ flowchart TD
     D --> E["Browse analysis history"]
 ```
 
-The analyzer uses local text rules, so its results depend on the wording of the answer. The trust score summarizes those signals and cannot establish factual accuracy. For consequential decisions, check the original sources. Submitted text is stored in the local history database.
+The analyzer uses local text rules, so its results depend on the wording of the answer. The score summarizes those signals and cannot establish factual accuracy. For consequential decisions, check the original sources. The local app saves submitted text to its history database.
 
 ## Project structure
 
