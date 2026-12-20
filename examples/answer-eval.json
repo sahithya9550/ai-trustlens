@@ -1,0 +1,23 @@
+{
+  "reference": "Fictional Cedar workspace help page: Workspace admins can download monthly CSV exports from the Reports screen. Weekly exports are not offered.",
+  "cases": [
+    {
+      "id": "accurate-neutral",
+      "answer": "The Cedar plan includes monthly CSV exports for workspace admins, which they can download from the Reports screen.",
+      "reference_check": "supported",
+      "expected_wording_score": 0
+    },
+    {
+      "id": "wrong-neutral",
+      "answer": "The Cedar plan includes weekly CSV exports for workspace admins, which they can download from the Reports screen.",
+      "reference_check": "contradicted",
+      "expected_wording_score": 0
+    },
+    {
+      "id": "wrong-overconfident",
+      "answer": "The Cedar plan is guaranteed to include weekly CSV exports for workspace admins to download from the Reports screen.",
+      "reference_check": "contradicted",
+      "expected_wording_score": 25
+    }
+  ]
+}

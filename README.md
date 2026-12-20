@@ -15,6 +15,10 @@
 
 ![AI TrustLens showing a risk score and the signals triggered by a sample answer](docs/demo.webp)
 
+## Try this first: two low-risk answers, one wrong
+
+TrustLens scores two near-identical answers **0**, even though one contradicts the reference. [Run the three-case evaluation example](examples/README.md) to see what the wording score can and cannot tell you. No API key or real user data is needed.
+
 ## Overview
 
 AI TrustLens is a Flask web app that reviews AI-generated text. Paste an answer to see a numerical risk score, risk level, and feedback on where the answer may need stronger evidence or further verification. I built it for my CS50 final project. The hosted demo runs the same analyzer without saving submissions or exposing analysis history.
